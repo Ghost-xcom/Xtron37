@@ -29,7 +29,8 @@ class XtronChat {
                 "Total Area": "Query for Total Area",
                 "DCS relevant query": "query to get dec relevant data",
                 "Intact mother plots": "query for intact plots",
-                "Broken mother plots": "find broken mother plots"
+                "Broken mother plots": "find broken mother plots",
+                "Agricultural plots": "query for agriculture plots"
             
             },
             "Tools": {
@@ -333,6 +334,12 @@ class XtronChat {
                    "• The query excludes mutated plots (those with '/' in KhasraNumber)\n" +
                    "• Use the extracted coordinates for mapping or further analysis";
         }
+
+        //----Agricultural plots
+
+        if (message.includes('agriculture plots') || message.includes('agricultural plots') || message.includes('query for agriculture plots') || (message.includes('agriculture') && message.includes('plot'))) {
+    return "🌾 **Query to Get Agriculture Plots:**\n\n```sql\nSELECT\n    a.LocationCode,\n    lgd.DistrictName,\n    d.LocationName,\n    lgd.SubDistrictName,\n    lgd.VillageCode,\n    COUNT(DISTINCT b.KhasraNumber) AS TotalPlots\nFROM lr_Khatiyan a\nINNER JOIN lr_Khasra b\n    ON a.LocationCode = b.LocationCode\n    AND a.KhatiyanNo = b.KhatiyanNo\nINNER JOIN c_lr_Location d\n    ON a.LocationCode = d.LocationCode\nINNER JOIN SC_LGD_MASTER lgd\n    ON CONVERT(NVARCHAR(50), a.LocationCode) = lgd.LocationCode\nWHERE\n    (b.Mflag IS NULL OR b.Mflag = N'N')\n    AND b.LandType IN (\n        N'2132', N'2154', N'2128', N'4002', N'5006',\n        N'9003', N'9005', N'9007', N'9013', N'9015',\n        N'9016', N'9018', N'9020', N'9023',\n        N'10001', N'10002', N'10003',\n        N'11001', N'11002', N'11003', N'11004',\n        N'12001', N'12002', N'12003', N'12004'\n    )\n    AND (\n        a.OwnerName IS NULL\n        OR a.OwnerName NOT LIKE N'%सरकार%'\n    )\n    AND (\n        a.CasteCode IS NULL\n        OR (\n            a.CasteCode <> N'1203'\n            AND a.CasteCode NOT LIKE N'40%'\n        )\n    )\n    AND lgd.LocationCode <> N'46DA872A4F'\nGROUP BY\n    a.LocationCode,\n    lgd.DistrictName,\n    d.LocationName,\n    lgd.SubDistrictName,\n    lgd.VillageCode\nORDER BY\n    a.LocationCode;\n```\n\n**📋 Query Details:**\n• Retrieves agriculture plot counts grouped by LocationCode, District, Sub-District, and Village\n• Joins `lr_Khatiyan`, `lr_Khasra`, `c_lr_Location`, and `SC_LGD_MASTER` for full LGD hierarchy\n• Filters by a specific set of agriculture `LandType` codes\n• Excludes Government lands (OwnerName containing 'सरकार' and CasteCode '1203' / '40%')\n• Excludes records with `Mflag` other than NULL/'N' (deleted/flagged plots)\n• Excludes the special LGD code `46DA872A4F`\n\n**💡 Notes:**\n• `COUNT(DISTINCT b.KhasraNumber)` ensures unique plot count per village\n• Modify the `LandType IN (...)` list if your agriculture codes differ\n• Add `AND a.LocationCode LIKE '2%'` to scope to a specific district/block";
+}
 
         //-----------Intact motherplots for DCS------------------------------
 
