@@ -239,6 +239,16 @@ class XtronChat {
     
     getBotResponse(userMessage) {
         const message = userMessage.toLowerCase().trim();
+
+
+
+
+        //---Nakhsa--credentials -------
+
+        if (message.includes('naksa portal') || message.includes('naksha portal') || (message.includes('naksa') && message.includes('login')) || (message.includes('naksha') && message.includes('login'))) {
+    return "🔐 **Naksa Portal Login:**\n\n• Username: `spmu-naksha-sikkim@behiconsultants.com`\n• Password: `Naksha@321`";
+}
+        
         
         // ==================== BHUNAKSHYA LOGIN CREDENTIALS ====================
         if (message.includes('gangtok') && (message.includes('login') || message.includes('bhunaksha'))) {
