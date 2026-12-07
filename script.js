@@ -243,11 +243,7 @@ class XtronChat {
 
 
 
-        //---Nakhsa--credentials -------
-
-        if (message.includes('naksa portal') || message.includes('naksha portal') || (message.includes('naksa') && message.includes('login')) || (message.includes('naksha') && message.includes('login'))) {
-    return "🔐 **Naksa Portal Login:**\n\n• Username: `spmu-naksha-sikkim@behiconsultants.com`\n• Password: `Naksha@321`";
-}
+      
         
         
         // ==================== BHUNAKSHYA LOGIN CREDENTIALS ====================
@@ -274,6 +270,13 @@ class XtronChat {
         if (message.includes('soreng') && (message.includes('login') || message.includes('bhunaksha'))) {
             return "🔐 Soreng Bhunaksha Login:\n• Username: rs_soreng\n• Password: rs@soreng";
         }
+
+
+          //---Nakhsa--credentials -------
+
+        if (message.includes('login for naksha portal')) {
+    return "🔐 **Naksa Portal Login:**\n\n• Username: `spmu-naksha-sikkim@behiconsultants.com`\n• Password: `Naksha@321`";
+}
 
         if ((message.includes('api') || message.includes('farmer registry')) && !message.includes('query')) {
     return "🔗 **API Links**\n\n" +
